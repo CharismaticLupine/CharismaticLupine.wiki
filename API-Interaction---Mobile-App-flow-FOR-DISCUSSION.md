@@ -29,10 +29,10 @@ Adding comment here to document our API interaction as I (Rob) understand it.
         On Client side:
           a. determines if its 0 or 1+
             i.  if 1+
-              a. GET request to 'photos/:id' for each physical
+              a. GET request to 'photos/byPhysical/:id' for each physical (id is the PHYSICAL id)
               b. render physical chooser screen
               c. record which physical user is adding to (one of which is 'new');
-              c. GET request to 'comments/:id' 
+              c. GET request to 'comments/:id' (id is the PHYSICAL id) 
               d. render comment addition screen
             ii.  if 0
               a. record that user is creating new physical
@@ -42,10 +42,11 @@ Adding comment here to document our API interaction as I (Rob) understand it.
 
     1. User chooses to add additional photo / comment to the physical
       a. if NEW physical
-      --> POST request to 'physical'  ***WHAT DOES THIS OBJECT LOOK LIKE?***
+      --> POST request to 'physical'  
           returns 'phsyicalId' to client
       b. in BOTH CASES
-      --> POST request to 'photos' with phsyicalId, userId and photoData
-      --> POST request to 'comments' with physicalId, userId, and commentData
-    2. in both cases, clientApp redirects to a version of the comment addition screen with comments disabled.
+      --> POST request to 'photos' with body: {user: USERID, physical: PHYSICALID} ***NOT SURE HOW PHOTO DATA GETS ADDED***
+      --> POST request to 'comments' with body: {user: USERID, physical: PHYSICALID, text: COMMENT}
+
+    2. in both cases, clientApp redirects to a version of the comment addition screen with comment addition disabled.
 
