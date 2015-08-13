@@ -34,7 +34,7 @@ Adding comment here to document our API interaction as I (Rob) understand it.
               c. record which physical user is adding to (one of which is 'new');
               c. GET request to 'comments/:id' 
               d. render comment addition screen
-            ii.  if 0+
+            ii.  if 0
               a. record that user is creating new physical
               b. render comment addition screen
     
@@ -44,7 +44,7 @@ Adding comment here to document our API interaction as I (Rob) understand it.
       a. if NEW physical
       --> POST request to 'physical'  ***WHAT DOES THIS OBJECT LOOK LIKE?***
           returns 'phsyicalId' to client
-      b. if NEW or NOT
+      b. in BOTH CASES
       --> POST request to 'photos' with phsyicalId, userId and photoData
       --> POST request to 'comments' with physicalId, userId, and commentData
     2. in both cases, clientApp redirects to a version of the comment addition screen with comments disabled.
