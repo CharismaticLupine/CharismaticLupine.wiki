@@ -97,6 +97,18 @@ POST `/comments`
 GET `/comments/:physicalId`
   * Retrieves all comments for a given physical
 
+POST `/photos`
+  * Request body should be {physical: *id of physical*}
+  * Request file should be the photo
+
+GET `/photos/:id`
+  * Responds with Photo with that PHOTO id
+
+GET `/photos/byPhysical/:id`
+  * Responds with {photos: [ARRAY OF PHOTO BUFFERS]
+
+GET `/photos/byUser/:id`
+  * Not currently implemented
 
 
 ## GeoJSON spec
