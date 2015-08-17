@@ -79,16 +79,16 @@ GET `/physical/:location`
   * *note*: for consistency and to avoid conflicts with other routes, should this route be changed to `/physical/location/:location`?
 
 POST `/users/signup`
-    * signs up user, returns JWT if sign up is successful
-    * Request body should be {username: username, password: password}
+  * signs up user, returns JWT if sign up is successful
+  * Request body should be {username: username, password: password}
 
 POST `/users/signin`
-    * signs in user, returns JWT if sign in is successful
-    * Request body should be {username: username, password: password}
+  * signs in user, returns JWT if sign in is successful
+  * Request body should be {username: username, password: password}
 
 GET `/users/signedin`
-    * checks token provided in `x-access-token` header
-    * if valid, sends status (200) - if not (401)
+  * checks token provided in `x-access-token` header
+  * if valid, sends status (200) - if not (401)
 
 
 ## GeoJSON spec
