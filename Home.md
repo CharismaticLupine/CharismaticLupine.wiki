@@ -48,7 +48,7 @@ All `/physical` route responses are formatted as [GeoJSON](http://geojson.org/) 
     ...
   ]
 }
-
+```
 * individual data points are stored as an array in `geojson.features`
 * a data point's properties are stored in `feature.properties`
 * a data point's point geometry is stored as an [x,y] array in `feature.geometry.coordinates`
