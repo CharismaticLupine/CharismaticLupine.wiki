@@ -30,7 +30,7 @@ To build the database:
     * if not, respond with error for either bad username or password
 
 3. User signs up
-    * POST request to `/users/signup' JSON object containing username and password
+    * POST request to `/users/signup` JSON object containing username and password
     * username already taken throws error
     * otherwise, response is JSON object containing {token: token}
 
@@ -38,7 +38,7 @@ To build the database:
 At this point, the mobile user is at the camera screen. They must take a photo to get any further.
 
 1. User takes a photo and chooses to send it to the server.
-    * GET request to 'physical/X,Y' 
+    * GET request to `/physical/X,Y` 
     * Server runs 'getNearbyPhysicals' and returns an object with 0+ physicals
     * On Client side:
         * Client determines if 0 or 1+ Physicals have been returned
@@ -89,6 +89,14 @@ POST `/users/signin`
 GET `/users/signedin`
   * checks token provided in `x-access-token` header
   * if valid, sends status (200) - if not (401)
+
+POST `/comments`
+  * Request body should be {physical: *id of physical*, text: *comment body*}
+  * Adds comment to identified physical. Also associates with user (info provided in token)
+
+GET `/comments/:physicalId`
+  * Retrieves all comments for a given physical
+
 
 
 ## GeoJSON spec
