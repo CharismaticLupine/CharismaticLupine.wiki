@@ -24,7 +24,7 @@ Adding comment here to document our API interaction as I (Rob) understand it.
     At this point, the mobile user is at the camera screen. They must take a photo to get any further.
 
     1. User takes a photo and chooses to send it to the server.
-      --> GET request to 'physicals/X,Y' 
+      --> GET request to 'physical/X,Y' 
         Server runs 'getNearbyPhysicals' and returns an object with 0+ physicals
         On Client side:
           a. determines if its 0 or 1+
