@@ -56,9 +56,9 @@ At this point, the mobile user is at the camera screen. They must take a photo t
     * if NEW physical
         * POST request to `/physical` returns the Physical to client
     * in BOTH CASES
-        * POST request to `/photos` with body: {physical: PHYSICALID} and photo: *PHOTO FILE*
-        * POST request to `/comments` with body: {physical: PHYSICALID, text: COMMENT}
-3. In both cases, clientApp redirects to a version of the comment addition screen with comment addition disabled.
+        * POST request to `/photos` 
+        * POST request to `/comments` 
+        * In both cases, clientApp redirects to a version of the comment addition screen with comment addition disabled.
 
 ## API Endpoints
 
