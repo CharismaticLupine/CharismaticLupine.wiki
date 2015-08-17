@@ -17,23 +17,21 @@ To build the database:
 
 ## User Experience
     
-USER AUTHENTICATION PHASE:
+### User Authentication Phase:
 
 1. User opens app
---> client side httpinjector detects presence of token (as in shortly-angular)
+    --> client side httpinjector detects presence of token (as in shortly-angular)
+    * if token present client sends GET request to `/users/signedin` to check validity of token and set session. NOTE: Current implementation tokens do not expire but if user is not found it responds with a 401
+    * if not, client redirects to and renders a sign in page. (No API interaction has occured);
 
-* if token present client sends GET request to `/users/signedin` to check validity of token and set session. NOTE: Current implementation tokens do not expire but if user is not found it responds with a 401
-
-* if not, client redirects to and renders a sign in page. (No API interaction has occured);
-
-\2. User signs in 
+2. User signs in 
 --> POST request to `/users/signin` JSON object containing username and password
 
 * if user is authenticated, response is JSON object containing {token: token}
 
 * if not, respond with error for either bad username or password
 
-\3. User signs up
+3. User signs up
 --> post request to `/users/signup' JSON object containing username and password
 
 * username already taken throws error
