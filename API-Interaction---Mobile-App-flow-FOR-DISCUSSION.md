@@ -46,7 +46,7 @@ Adding comment here to document our API interaction as I (Rob) understand it.
           returns 'phsyicalId' to client
       b. in BOTH CASES
       --> POST request to 'photos' with body: {physical: PHYSICALID} and photo: *PHOTO FILE*
-      --> POST request to 'comments' with body: {, physical: PHYSICALID, text: COMMENT}
+      --> POST request to 'comments' with body: {physical: PHYSICALID, text: COMMENT}
 
     2. in both cases, clientApp redirects to a version of the comment addition screen with comment addition disabled.
 
