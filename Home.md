@@ -21,25 +21,27 @@ USER AUTHENTICATION PHASE:
 
 1. User opens app
 --> client side httpinjector detects presence of token (as in shortly-angular)
-a. if token present client sends GET request to `/users/signedin` to check validity of token and set session. NOTE: Current implementation tokens do not expire but if user is not found it responds with a 401
-b. if not, client redirects to and renders a sign in page. (No API interaction has occured);
+
+* if token present client sends GET request to `/users/signedin` to check validity of token and set session. NOTE: Current implementation tokens do not expire but if user is not found it responds with a 401
+
+* if not, client redirects to and renders a sign in page. (No API interaction has occured);
 
 2. User signs in 
 --> POST request to `/users/signin` JSON object containing username and password
-a. if user is authenticated, response is JSON object containing {token: token}
-b. if not, throw error for either bad username or password
+* if user is authenticated, response is JSON object containing {token: token}
+* if not, respond with error for either bad username or password
 
 3. User signs up
 --> post request to `/users/signup' JSON object containing username and password
-a. username already taken throws error
-b. otherwise, response is JSON object containing {token: token}
+* username already taken throws error
+* otherwise, response is JSON object containing {token: token}
 
 PHYSICAL CHOOSING PHASE
 At this point, the mobile user is at the camera screen. They must take a photo to get any further.
 
 1. User takes a photo and chooses to send it to the server.
 --> GET request to 'physical/X,Y' 
-Server runs 'getNearbyPhysicals' and returns an object with 0+ physicals
+* Server runs 'getNearbyPhysicals' and returns an object with 0+ physicals
 On Client side:
 a. determines if its 0 or 1+
 i.  if 1+
