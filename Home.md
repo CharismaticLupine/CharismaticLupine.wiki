@@ -20,52 +20,45 @@ To build the database:
 ### User Authentication Phase:
 
 1. User opens app
-    --> client side httpinjector detects presence of token (as in shortly-angular)
+    * client side httpinjector detects presence of token (as in shortly-angular)
     * if token present client sends GET request to `/users/signedin` to check validity of token and set session. NOTE: Current implementation tokens do not expire but if user is not found it responds with a 401
     * if not, client redirects to and renders a sign in page. (No API interaction has occured);
 
 2. User signs in 
---> POST request to `/users/signin` JSON object containing username and password
-
-* if user is authenticated, response is JSON object containing {token: token}
-
-* if not, respond with error for either bad username or password
+    * POST request to `/users/signin` JSON object containing username and password
+    * if user is authenticated, response is JSON object containing {token: token}
+    * if not, respond with error for either bad username or password
 
 3. User signs up
---> post request to `/users/signup' JSON object containing username and password
+    * POST request to `/users/signup' JSON object containing username and password
+    * username already taken throws error
+    * otherwise, response is JSON object containing {token: token}
 
-* username already taken throws error
-
-* otherwise, response is JSON object containing {token: token}
-
-PHYSICAL CHOOSING PHASE
+### Physical Choosing Phase
 At this point, the mobile user is at the camera screen. They must take a photo to get any further.
 
 1. User takes a photo and chooses to send it to the server.
---> GET request to 'physical/X,Y' 
-* Server runs 'getNearbyPhysicals' and returns an object with 0+ physicals
-On Client side:
-a. determines if its 0 or 1+
-i.  if 1+
-a. GET request to 'photos/byPhysical/:id' for each physical (id is the PHYSICAL id)
-b. render physical chooser screen
-c. record which physical user is adding to (one of which is 'new');
-c. GET request to 'comments/:id' (id is the PHYSICAL id) 
-d. render comment addition screen
-ii.  if 0
-a. record that user is creating new physical
-b. render comment addition screen
+    * GET request to 'physical/X,Y' 
+    * Server runs 'getNearbyPhysicals' and returns an object with 0+ physicals
+    * On Client side:
+        * Client determines if 0 or 1+ Physicals have been returned
+            * If 1 or more Physicals
+                * GET request to `photos/byPhysical/:id` for each physical (id is the PHYSICAL id)
+                * Render physical chooser screen
+                * record which physical user is adding to (one of which is 'new');
+            * If 0 Physicals
+                * record that user is creating new physical
     
-PHYSICAL ADDITION PHASE
+### Physical Addition Phase 
 
-1. User chooses to add additional photo / comment to the physical
-a. if NEW physical
---> POST request to 'physical' returns 'phsyicalId' to client
-b. in BOTH CASES
---> POST request to 'photos' with body: {physical: PHYSICALID} and photo: *PHOTO FILE*
---> POST request to 'comments' with body: {physical: PHYSICALID, text: COMMENT}
-
-2. in both cases, clientApp redirects to a version of the comment addition screen with comment addition disabled.
+1. Render comment addition screen
+2. User chooses to add additional photo / comment to the physical
+    * if NEW physical
+        * POST request to `/physical` returns the Physical to client
+    * in BOTH CASES
+        * POST request to `/photos` with body: {physical: PHYSICALID} and photo: *PHOTO FILE*
+        * POST request to `/comments` with body: {physical: PHYSICALID, text: COMMENT}
+3. In both cases, clientApp redirects to a version of the comment addition screen with comment addition disabled.
 
 ## API Endpoints
 
