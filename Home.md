@@ -12,7 +12,7 @@ To build the database:
 * run `node app/server` to start the server.
 
 ## Populate the Database with Sample Data
-* run server with `nodemon server/server.js
+* run server with `nodemon server/server.js`
 * in a new tab, run `./loadSampleData.sh`
 
 ## User Experience
